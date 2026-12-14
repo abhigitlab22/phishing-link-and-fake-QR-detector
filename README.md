@@ -1,0 +1,1 @@
+# phishing-link-and-fake-QR-detector
