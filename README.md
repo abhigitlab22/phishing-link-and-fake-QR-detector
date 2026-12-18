@@ -196,3 +196,33 @@ Run `make test` (or the `Run Unit Tests` task in VS Code) to execute `test.c`, w
 - **Built-In Brand List**: Official brand recognition checks against 17 predefined major domains (`OFFICIAL_BRANDS` in `url_check.c`). Legitimate domains outside that list are labeled `"Unverified / third-party domain"` without incurring penalty points on their own.
 - **No Redirect Expansion**: URL shorteners (e.g., `bit.ly`, `tinyurl.com`) are flagged (`+25` pts) rather than followed, preserving zero-navigation safety.
 - **Extension Suffix Check**: Executable extension matching inspects the end of the parsed path (including any query string, e.g., `?param=1`).
+
+## One-Time Windows 11 Toolchain Setup (No WSL2)
+
+Windows does not include a C compiler by default. Install MSYS2 UCRT64 once so VS Code can compile and debug `scanner.exe`:
+
+1. Install **MSYS2** from PowerShell:
+   ```powershell
+   winget install MSYS2.MSYS2
+   ```
+2. Open the **MSYS2 UCRT64** terminal from the Start Menu and run:
+   ```bash
+   pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb mingw-w64-ucrt-x86_64-zbar mingw-w64-ucrt-x86_64-stb make
+   ```
+
+*(You do not need to edit Windows PATH manually for VS Code—`.vscode/tasks.json` and `.vscode/launch.json` automatically point to `C:\msys64\ucrt64\bin`.)*
+
+---
+
+## Running Directly in VS Code
+
+1. Unzip `link-qr-scanner.zip` and open the `link-qr-scanner` folder in **VS Code** (`File -> Open Folder...`).
+2. Install the Microsoft **C/C++** extension (`ms-vscode.cpptools`) in VS Code if prompted.
+3. Choose any way to build and run:
+   * **Press `F5`** (or `Run -> Start Debugging`) to build and launch the interactive `scanner.exe` in VS Code.
+   * **Press `Ctrl+Shift+B`** to compile `scanner.exe`.
+   * **`Terminal -> Run Task...`**:
+     * `Run scanner.exe (Interactive)` — builds and launches the interactive menu.
+     * `Run Unit Tests` — builds and runs `test_runner.exe`.
+
+---
