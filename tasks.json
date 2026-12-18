@@ -1,0 +1,107 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build scanner.exe (GCC)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "args": [
+                "-std=c11",
+                "-D_WIN32_WINNT=0x0601",
+                "-Wall",
+                "-Wextra",
+                "-Werror",
+                "-O2",
+                "-IC:\\msys64\\ucrt64\\include",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-o",
+                "${workspaceFolder}\\scanner.exe",
+                "${workspaceFolder}\\main.c",
+                "${workspaceFolder}\\url_check.c",
+                "${workspaceFolder}\\net_check.c",
+                "${workspaceFolder}\\qr_check.c",
+                "-lzbar",
+                "-lws2_32",
+                "-lwinhttp",
+                "-lm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build test_runner.exe (GCC)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "args": [
+                "-std=c11",
+                "-D_WIN32_WINNT=0x0601",
+                "-Wall",
+                "-Wextra",
+                "-Werror",
+                "-O2",
+                "-IC:\\msys64\\ucrt64\\include",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-o",
+                "${workspaceFolder}\\test_runner.exe",
+                "${workspaceFolder}\\test.c",
+                "${workspaceFolder}\\url_check.c",
+                "${workspaceFolder}\\net_check.c",
+                "${workspaceFolder}\\qr_check.c",
+                "-lzbar",
+                "-lws2_32",
+                "-lwinhttp",
+                "-lm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Run scanner.exe (Interactive)",
+            "type": "process",
+            "command": "${workspaceFolder}\\scanner.exe",
+            "dependsOn": "Build scanner.exe (GCC)",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Unit Tests",
+            "type": "process",
+            "command": "${workspaceFolder}\\test_runner.exe",
+            "dependsOn": "Build test_runner.exe (GCC)",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
